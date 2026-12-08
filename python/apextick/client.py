@@ -210,7 +210,7 @@ class ApexTickClient:
         depends on your plan.
 
         Prices are adjusted for splits and dividends by default, like yfinance's
-        ``auto_adjust=True``. For daily bars, ``adjust="split"`` adjusts for splits only
+        ``auto_adjust=True``. For daily and intraday bars, ``adjust="split"`` adjusts for splits only
         and ``adjust="none"`` returns traded prices and share volumes.
         """
         limit = _positive_int(limit, "limit")
