@@ -176,8 +176,15 @@ class TestMarketData(ClientTestCase):
         self.assertEqual(len(self.client.candles("AAPL", limit=None)), 30)
         self.assertEqual(self.last["query"], {"symbol": "AAPL", "resolution": "1d"})
 
+    def test_candles_adjust_is_sent_only_when_set(self):
+        self.api.route("/v1/market/candles", {"symbol": "AAPL", "resolution": "1d", "adjust": "none", "data": [{"close": 499.23}]})
+        self.assertEqual(self.client.candles("AAPL", adjust="none")[0]["close"], 499.23)
+        self.assertEqual(self.last["query"], {"symbol": "AAPL", "resolution": "1d", "adjust": "none"})
+        self.client.candles("AAPL")
+        self.assertNotIn("adjust", self.last["query"])
+
     def test_candles_validates_dates_and_limit(self):
-        for kwargs in ({"from_date": "01/02/2024"}, {"limit": 0}, {"limit": True}):
+        for kwargs in ({"from_date": "01/02/2024"}, {"limit": 0}, {"limit": True}, {"adjust": "raw"}, {"adjust": "None"}):
             with self.subTest(**kwargs), self.assertRaises(ValueError):
                 self.client.candles("AAPL", **kwargs)
 

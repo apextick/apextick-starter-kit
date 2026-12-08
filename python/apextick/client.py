@@ -201,14 +201,21 @@ class ApexTickClient:
         from_date: Optional[str] = None,
         to_date: Optional[str] = None,
         limit: Optional[int] = 30,
+        adjust: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """OHLCV bars, oldest first (``GET /v1/market/candles``).
 
         ``resolution`` is one of 1m, 5m, 15m, 30m, 1h, 1d, 1wk or 1mo. ``limit`` keeps the
         most recent bars; pass ``None`` for every bar in the window. History depth
         depends on your plan.
+
+        Prices are adjusted for splits and dividends by default, like yfinance's
+        ``auto_adjust=True``. For daily bars, ``adjust="split"`` adjusts for splits only
+        and ``adjust="none"`` returns traded prices and share volumes.
         """
         limit = _positive_int(limit, "limit")
+        if adjust is not None and adjust not in ("all", "split", "none"):
+            raise ValueError(f"adjust must be 'all', 'split' or 'none', got {adjust!r}")
         body = self._get(
             "/v1/market/candles",
             {
@@ -216,6 +223,7 @@ class ApexTickClient:
                 "resolution": resolution,
                 "from": _date(from_date, "from_date"),
                 "to": _date(to_date, "to_date"),
+                "adjust": adjust,
             },
         )
         bars = body.get("data") or []

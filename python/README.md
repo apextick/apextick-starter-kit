@@ -29,7 +29,7 @@ history = client.options_history("AAPL240621C00200000")            # one contrac
 | Method | Endpoint | Plan |
 |---|---|---|
 | `quote(symbols)` | `GET /v1/market/quote` (50 symbols per request; longer lists are batched) | Hobbyist ($0)+ |
-| `candles(symbol, resolution, from_date, to_date, limit)` | `GET /v1/market/candles` | Hobbyist ($0)+ |
+| `candles(symbol, resolution, from_date, to_date, limit, adjust)` | `GET /v1/market/candles`; `adjust="split"` or `"none"` (daily) for split-only or traded prices instead of split- and dividend-adjusted | Hobbyist ($0)+ |
 | `search_tickers(query, asset_class, exchange, limit)` | `GET /v1/reference/tickers` | Hobbyist ($0)+ (filters on Trader Pro+) |
 | `technicals(symbol, indicators)` | `GET /v1/analytics/indicators` | Trader Pro+ |
 | `fundamentals(symbol)` | `GET /v1/reference/financials/metrics` | Trader Pro+ |
