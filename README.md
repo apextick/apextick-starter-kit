@@ -76,10 +76,10 @@ Check your setup with `npx -y github:apextick/apextick-starter-kit --help` (also
 
 ## Python Client (`python/`)
 
-The official `apextick` package for Python 3.9+ uses only the standard library, so it runs anywhere, including Google Colab. Optional pandas helpers come with the `[pandas]` extra.
+The official [`apextick`](https://pypi.org/project/apextick/) package for Python 3.9+ uses only the standard library, so it runs anywhere, including Google Colab. Optional pandas helpers come with the `[pandas]` extra.
 
 ```bash
-pip install "git+https://github.com/apextick/apextick-starter-kit.git#subdirectory=python"
+pip install apextick
 ```
 
 ```python
