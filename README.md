@@ -25,14 +25,14 @@ Provides AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, OpenCode) wit
 
 ## Usage
 
-### Option 1: `npx` straight from this repository (no clone needed)
+### Option 1: `npx` from npm (no clone needed)
 
 ```json
 {
   "mcpServers": {
     "apextick": {
       "command": "npx",
-      "args": ["-y", "github:apextick/apextick-starter-kit"],
+      "args": ["-y", "@apextick/mcp-server"],
       "env": {
         "APEXTICK_API_KEY": "dk_your_key_here"
       }
@@ -41,7 +41,7 @@ Provides AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, OpenCode) wit
 }
 ```
 
-Check your setup with `npx -y github:apextick/apextick-starter-kit --help` (also `--version`). Requires Node.js 20+ and `git`.
+Check your setup with `npx -y @apextick/mcp-server --help` (also `--version`). Requires Node.js 20+. The package is [`@apextick/mcp-server`](https://www.npmjs.com/package/@apextick/mcp-server) on npm.
 
 ### Option 2: Local Stdio Server (`src/index.mjs` or Docker)
 

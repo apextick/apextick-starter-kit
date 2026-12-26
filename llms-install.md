@@ -38,14 +38,14 @@ Add this entry, replacing the key:
 
 `"type": "streamableHttp"` is required; without it Cline uses the legacy SSE transport.
 
-### Option B: local stdio server (Node.js 20+ and git)
+### Option B: local stdio server (Node.js 20+)
 
 ```json
 {
   "mcpServers": {
     "apextick": {
       "command": "npx",
-      "args": ["-y", "github:apextick/apextick-starter-kit"],
+      "args": ["-y", "@apextick/mcp-server"],
       "env": {
         "APEXTICK_API_KEY": "dk_your_key_here"
       },
@@ -56,7 +56,7 @@ Add this entry, replacing the key:
 }
 ```
 
-`npx -y github:apextick/apextick-starter-kit --help` prints usage and confirms Node can fetch and run the server.
+`npx -y @apextick/mcp-server --help` prints usage and confirms Node can fetch and run the server.
 
 ## 3. Verify
 
