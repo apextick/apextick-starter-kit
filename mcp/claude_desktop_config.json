@@ -4,11 +4,11 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote",
-        "https://api.apextick.com/mcp",
-        "--header",
-        "apikey: dk_your_key_here"
-      ]
+        "@apextick/mcp-server"
+      ],
+      "env": {
+        "APEXTICK_API_KEY": "dk_your_key_here"
+      }
     }
   }
 }

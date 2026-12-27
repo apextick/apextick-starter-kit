@@ -1,6 +1,7 @@
 {
   "name": "@apextick/mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "mcpName": "com.apextick/mcp",
   "description": "Official ApexTick MCP Server providing global equities, ETFs, FX, crypto quotes, valuation multiples, technical indicators, earnings context, and options implied volatility screening.",
   "keywords": [
     "mcp",

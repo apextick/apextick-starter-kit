@@ -43,6 +43,8 @@ Provides AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, OpenCode) wit
 
 Check your setup with `npx -y @apextick/mcp-server --help` (also `--version`). Requires Node.js 20+. The package is [`@apextick/mcp-server`](https://www.npmjs.com/package/@apextick/mcp-server) on npm.
 
+The local server lists all eight tools; one outside your plan returns a `403` error. Each REST request a tool makes counts towards your quota (`analyze_ticker` makes two, `explain_price_move` three), while a tool call to the hosted endpoint (Option 3) counts as one request.
+
 ### Option 2: Local Stdio Server (`src/index.mjs` or Docker)
 
 ```json
